@@ -34,6 +34,7 @@ Keep your personal configuration separate from the tracked example file. Do not 
 The following example shows a configuration for the VNC-enabled Windows build.
 
 ```makefile
+
 # ============================================================
 # VirtualBox Windows Build Configuration
 # VNC-enabled custom build
@@ -72,6 +73,12 @@ PATH_SDK_WINDDK71 = C:/PATH/TO/WINDDK
 VBOX_PATH_QT = C:/PATH/TO/Qt/6.x.x/msvc2022_64
 PATH_SDK_QT6 = C:/PATH/TO/Qt/6.x.x/msvc2022_64
 PATH_TOOL_QT6_BIN = C:/PATH/TO/Qt/6.x.x/msvc2022_64/bin
+
+# ============================================================
+# JDK 17
+# ============================================================
+
+VBOX_JAVA_HOME = C:/PATH/TO/JDK/HOME
 
 # ============================================================
 # Build tools
@@ -146,11 +153,11 @@ VBOX_CERTIFICATE_SUBJECT_NAME = VirtualBoxTest
 > [!WARNING]
 > Official release signing requires an appropriate Microsoft-trusted code-signing certificate and compliance with Microsoft's  driver signing requirements. Obtaining the necessary certificate and signing infrastructure may involve additional costs.
 >
-> Since this project is a custom Open Source Edition (OSE) build, test signing is recommended instead of release signing.
+> Since this project is a custom **Open Source Edition (OSE)** build, test signing is recommended instead of release signing.
 >
 > Using test signing allows locally built drivers to be signed with a test certificate. However, **Windows Test Mode must be enabled** for Windows to load these test-signed drivers.
 
-See [Driver Signing](DRIVER-SIGNING.md) for additional information.
+See [Driver Signing Certificate](Driver-Signing-Certificate) for additional information.
 
 ### Windows SDK / WDK
 
@@ -161,6 +168,12 @@ See [Driver Signing](DRIVER-SIGNING.md) for additional information.
 | `PATH_SDK_WINDDK71` | Windows Driver Kit 7.1 installation directory. |
 
 Ensure that the installed SDK and WDK versions are compatible with the requirements of the source tree.
+
+### JDK 17
+
+| Variable | Description |
+|---|---|
+| `VBOX_JAVA_HOME` | The JDK Home installation directory |
 
 ### Qt 6
 

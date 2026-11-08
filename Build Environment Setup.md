@@ -54,7 +54,43 @@ Verify:
 python --version
 ```
 
-## 5. Qt 6
+## 5. Java Development Kit (JDK)
+
+The Java Development Kit (JDK) is required to build VirtualBox components and tools that depend on Java.
+
+1. Download a compatible JDK from one of the following sources:
+   - [Eclipse Temurin (Adoptium)](<https://adoptium.net/?utm_source=chatgpt.com>)
+   - [Oracle Java Downloads](<https://www.oracle.com/java/technologies/downloads/?utm_source=chatgpt.com>)
+2. Install the JDK for Windows x64.
+3. Configure the `JAVA_HOME` environment variable to point to the JDK installation directory.
+4. Add the JDK `bin` directory to the Windows `PATH` environment variable.
+
+For example:
+
+cmd
+
+```cmd
+JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-<version>
+```
+
+Add the following to `PATH`:
+
+cmd
+
+```cmd
+%JAVA_HOME%\bin
+```
+
+Verify the installation:
+
+cmd
+
+```cmd
+java -version
+javac -version
+```
+
+## 6. Qt 6
 
 1. Download the [Qt Online Installer](https://www.qt.io/download).
 2. Run the installer and sign in if required.
@@ -68,7 +104,7 @@ python --version
 
 The Qt version and modules must match the requirements specified by the project.
 
-## 6. Yasm and NASM
+## 7. Yasm and NASM
 
 Both assemblers are used by parts of the VirtualBox build system.
 
@@ -83,7 +119,7 @@ yasm --version
 nasm --version
 ```
 
-## 7. Open Watcom
+## 8. Open Watcom
 
 1. Visit the [Open Watcom download page](https://downloads.openwatcom.org/).
 2. Download a suitable Windows distribution.
@@ -92,7 +128,7 @@ nasm --version
 
 Make sure the version is compatible with the VirtualBox source tree being built.
 
-## 8. WiX Toolset
+## 9. WiX Toolset
 
 WiX is used to generate Windows MSI installation packages.
 
@@ -102,7 +138,7 @@ WiX is used to generate Windows MSI installation packages.
 
 **Important:** WiX versions are not necessarily interchangeable. Use the version specified by the project's build configuration.
 
-## 9. Flex and Bison
+## 10. Flex and Bison
 
 On Windows, WinFlexBison can provide compatible Windows executables for both tools.
 
@@ -112,17 +148,6 @@ On Windows, WinFlexBison can provide compatible Windows executables for both too
 4. Rename `win_flex.exe` to `flex.exe` and `win_bison.exe` to `bison.exe`.
 
 Verify that both executables can be launched.
-
-## 10. libvncserver
-
-libvncserver provides the VNC server functionality used by this project.
-
-1. Obtain the libvncserver source code from the [official repository](https://github.com/LibVNC/libvncserver).
-2. Follow the project's Windows build instructions.
-3. Configure the library using the compiler and dependencies required by the VirtualBox build.
-4. Make the resulting headers and libraries available to the VirtualBox build system.
-
-If the repository provides a vcpkg port or custom build scripts for libvncserver, use those instead of building it independently.
 
 ## 11. Verify the Build Environment
 
