@@ -1,4 +1,4 @@
-### Driver Signing Certificate
+# Driver Signing Certificate
 
 The project automatically signs the generated Windows drivers during the build process.
 
