@@ -60,15 +60,11 @@ Before compiling VirtualBox, two modifications must be applied to the VNC extens
 
 Open the following file:
 
-text
-
 ```text
 virtualbox\src\VBox\ExtPacks\VNC\VBoxVNC.cpp
 ```
 
 Add the following header includes at the beginning of the file, alongside the other system headers:
-
-cpp
 
 ```cpp
 #include <winsock2.h>
@@ -97,8 +93,6 @@ Locate the existing definitions of the following variables:
 - `VBoxVNC_DEFS`
 
 Replace their existing definitions with the following lines:
-
-makefile
 
 ```makefile
 VBoxVNC_INCS = VNCBuild/install/include
