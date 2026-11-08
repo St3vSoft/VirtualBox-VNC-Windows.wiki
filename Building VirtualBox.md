@@ -54,15 +54,21 @@ Make sure you are running the command from the correct source directory.
 
 ## 4. Apply the required source modifications
 
-Before compiling VirtualBox, a small modification must be applied to the VNC extension source file.
+Before compiling VirtualBox, two modifications must be applied to the VNC extension source files.
+
+### 4.1. Modify VBoxVNC.cpp
 
 Open the following file:
 
+text
+
 ```text
-src\VBox\ExtPacks\VNC\VBoxVNC.cpp
+virtualbox\src\VBox\ExtPacks\VNC\VBoxVNC.cpp
 ```
 
 Add the following header includes at the beginning of the file, alongside the other system headers:
+
+cpp
 
 ```cpp
 #include <winsock2.h>
@@ -70,11 +76,57 @@ Add the following header includes at the beginning of the file, alongside the ot
 #include <windows.h>
 ```
 
-**Important:** Make sure that `winsock2.h` is included before `windows.h` to avoid conflicts with legacy Winsock definitions.
+Important: Make sure that `winsock2.h` is included before `windows.h` to avoid conflicts with legacy Winsock definitions.
 
 These headers provide the Windows API and Winsock declarations required by the VNC implementation.
 
 Save the modified file before proceeding.
+
+### 4.2. Modify Makefile.kmk
+
+Open the following file:
+
+text
+
+```text
+virtualbox\src\VBox\ExtPacks\VNC\Makefile.kmk
+```
+
+Locate the existing definitions of the following variables:
+
+- `VBoxVNC_INCS`
+- `VBoxVNC_LIBS`
+- `VBoxVNC_DEFS`
+
+Replace their existing definitions with the following lines:
+
+makefile
+
+```makefile
+VBoxVNC_INCS = VNCBuild/install/include
+VBoxVNC_LIBS = VNCBuild/install/lib/vncserver.lib ws2_32.lib
+VBoxVNC_DEFS =
+```
+
+Important: The path `VNCBuild/install/lib/vncserver.lib` is an example relative path. Make sure it points to the actual location of the `vncserver.lib` library generated during the previous LibVNCServer compilation.
+
+If LibVNCServer was installed in a different directory, update both the include and library paths accordingly.
+
+The `ws2_32.lib` entry links the Windows Winsock library, which is required for network communication.
+
+Save the modified `Makefile.kmk` before proceeding with the VirtualBox compilation.
+
+### 4.3. Verify the modifications
+
+Before proceeding, verify that:
+
+1. `VBoxVNC.cpp` contains all three Windows headers in the correct order.
+2. `Makefile.kmk` contains the updated definitions, replacing the previous ones.
+3. The include directory points to the compiled LibVNCServer headers.
+4. The library path points to the actual compiled `vncserver.lib` file.
+5. `ws2_32.lib` is included in the linker dependencies.
+
+Once both files have been modified and saved, proceed with the VirtualBox compilation.
 
 ## 5. Install the Mako Python package
 
