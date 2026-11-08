@@ -20,7 +20,8 @@ In particular, verify that:
 - The `LocalConfig.kmk` file contains the correct paths and build options.
 - The libvncserver dependency is available if required by your source configuration.
 
-It is recommended to start PowerShell from the **Visual Studio 2022 x64 Native Tools environment**, so that the appropriate MSVC compiler and linker tools are available.
+> [!TIP]
+> Start PowerShell from the **Visual Studio 2022 x64 Native Tools environment**, so that the appropriate MSVC compiler and linker tools are available.
 
 ## 2. Configure PowerShell environment variables
 
@@ -41,6 +42,9 @@ You can verify that KMK is accessible with:
 ```powershell
 Get-Command kmk.exe
 ```
+
+> [!NOTE]
+> Variables set with `$env:` apply only to the current PowerShell session. If you open a new PowerShell window, you must configure them again.
 
 ## 3. Navigate to the VirtualBox source directory
 
@@ -72,7 +76,8 @@ Add the following header includes at the beginning of the file, alongside the ot
 #include <windows.h>
 ```
 
-Important: Make sure that `winsock2.h` is included before `windows.h` to avoid conflicts with legacy Winsock definitions.
+> [!IMPORTANT]
+> `winsock2.h` must be included **before** `windows.h`, otherwise the legacy Winsock definitions pulled in by `windows.h` will conflict with it.
 
 These headers provide the Windows API and Winsock declarations required by the VNC implementation.
 
@@ -82,7 +87,7 @@ Save the modified file before proceeding.
 
 Open the following file:
 
-```bash
+```text
 virtualbox\src\VBox\ExtPacks\VNC\Makefile.kmk
 ```
 
@@ -100,9 +105,8 @@ VBoxVNC_LIBS = VNCBuild/install/lib/vncserver.lib ws2_32.lib
 VBoxVNC_DEFS =
 ```
 
-Important: The path `VNCBuild/install/lib/vncserver.lib` is an example relative path. Make sure it points to the actual location of the `vncserver.lib` library generated during the previous LibVNCServer compilation.
-
-If LibVNCServer was installed in a different directory, update both the include and library paths accordingly.
+> [!NOTE]
+> The path `VNCBuild/install/lib/vncserver.lib` is only an example. Make sure it points to the actual location of the `vncserver.lib` generated during the LibVNCServer build. If LibVNCServer was installed elsewhere, update both the include and library paths accordingly.
 
 The `ws2_32.lib` entry links the Windows Winsock library, which is required for network communication.
 
@@ -136,7 +140,8 @@ To verify that the package is installed correctly, run:
 python -m pip show Mako
 ```
 
-Make sure that Mako is installed in the same Python environment used by the VirtualBox build system.
+> [!IMPORTANT]
+> Mako must be installed in the same Python environment used by the VirtualBox build system, otherwise the build will not find it.
 
 ## 6. Start the compilation
 
@@ -167,9 +172,8 @@ For example, to use 12 parallel jobs:
 kmk.exe -k -j 12
 ```
 
-You can increase or decrease this value depending on your hardware and available memory.
-
-**Note:** The `-j` value specifies the number of parallel build jobs, not the number of physical CPU cores. Using more jobs can improve compilation speed, but also increases CPU and memory usage.
+> [!NOTE]
+> The `-j` value is the number of parallel build jobs, not the number of physical CPU cores. More jobs can speed up compilation, but also increase CPU and memory usage.
 
 ## 7. Check the build result
 
@@ -179,12 +183,13 @@ If the build completes successfully, the generated binaries and VNC Extension Pa
 
 If compilation fails, review the error messages in the PowerShell output and check the relevant configuration, dependencies, and toolchain versions.
 
-For known problems and possible workarounds, see [Common Issues](Common_Issues).
+> [!TIP]
+> For known problems and possible workarounds, see [Common Issues](Common_Issues).
 
 ## Additional notes
 
-- The environment variables configured with `$env:` apply only to the current PowerShell session.
-- If you open a new PowerShell window, you must configure them again.
-- Make sure all required Python packages are installed in the Python environment used by the build system.
-- Do not distribute your private code-signing certificate or private key.
-- This is an unofficial custom build of VirtualBox and is not supported or endorsed by Oracle.
+> [!CAUTION]
+> Do not distribute your private code-signing certificate or private key.
+
+> [!WARNING]
+> This is an unofficial custom build of VirtualBox and is not supported or endorsed by Oracle.
