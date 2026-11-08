@@ -3,15 +3,17 @@
 This guide explains how to compile the custom VNC-enabled VirtualBox build on Windows using **Microsoft Visual Studio 2022**, **KMK**, and PowerShell.
 
 Before starting, make sure you have completed the steps described in:
-- [Requirements & Installation](Requirements-and-Installation)
+
+- [Build Environment Setup](Build_Environment_Setup)
 - [Build Configuration Examples](Build-Configuration-Examples)
-- [Building libvncserver](Building-libvncserver), if required by your configuration.
+- [Building libvncserver](Building-libvncserver)
 
 ## 1. Prepare the build environment
 
 Make sure the required build tools and dependencies are installed and configured.
 
 In particular, verify that:
+
 - Visual Studio 2022 and the required C++ components are installed.
 - The Windows SDK and WDK are available.
 - Python, Qt, Yasm/NASM, and the other required tools are configured.
@@ -50,7 +52,51 @@ cd C:\Dev\virtualbox
 
 Make sure you are running the command from the correct source directory.
 
-## 4. Start the compilation
+## 4. Apply the required source modifications
+
+Before compiling VirtualBox, a small modification must be applied to the VNC extension source file.
+
+Open the following file:
+
+```text
+src\VBox\ExtPacks\VNC\VBoxVNC.cpp
+```
+
+Add the following header includes at the beginning of the file, alongside the other system headers:
+
+```cpp
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <windows.h>
+```
+
+**Important:** Make sure that `winsock2.h` is included before `windows.h` to avoid conflicts with legacy Winsock definitions.
+
+These headers provide the Windows API and Winsock declarations required by the VNC implementation.
+
+Save the modified file before proceeding.
+
+## 5. Install the Mako Python package
+
+The VirtualBox build system requires **Mako**, a Python-based template engine used during the source generation and compilation process.
+
+Install Mako in your local system Python environment using PowerShell:
+
+```powershell
+python -m pip install Mako
+```
+
+To verify that the package is installed correctly, run:
+
+```powershell
+python -m pip show Mako
+```
+
+Make sure that Mako is installed in the same Python environment used by the VirtualBox build system.
+
+## 6. Start the compilation
+
+Once the environment is configured, the source modifications have been applied, and Mako is installed, you can start compiling VirtualBox.
 
 Run KMK using the following command:
 
@@ -81,11 +127,11 @@ You can increase or decrease this value depending on your hardware and available
 
 **Note:** The `-j` value specifies the number of parallel build jobs, not the number of physical CPU cores. Using more jobs can improve compilation speed, but also increases CPU and memory usage.
 
-## 5. Check the build result
+## 7. Check the build result
 
 Wait for KMK to finish compiling the requested targets.
 
-If the build completes successfully, the generated binaries and installation packages will be available in the corresponding build output directories.
+If the build completes successfully, the generated binaries and VNC Extension Pack will be available in the corresponding build output directories.
 
 If compilation fails, review the error messages in the PowerShell output and check the relevant configuration, dependencies, and toolchain versions.
 
@@ -95,5 +141,6 @@ For known problems and possible workarounds, see [Common Issues](Common_Issues).
 
 - The environment variables configured with `$env:` apply only to the current PowerShell session.
 - If you open a new PowerShell window, you must configure them again.
+- Make sure all required Python packages are installed in the Python environment used by the build system.
 - Do not distribute your private code-signing certificate or private key.
 - This is an unofficial custom build of VirtualBox and is not supported or endorsed by Oracle.
