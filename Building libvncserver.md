@@ -81,7 +81,8 @@ cmake -S . -B build -G "Visual Studio 17 2022" -A x64 ^
 | `-DWITH_GTK=OFF` | Disables the GTK example client. |
 | `-DWITH_SDL=OFF` | Disables the SDL example client. |
 
-**Note:** The options above are intended as a starting configuration for a server-only build. Additional features and dependencies may be required depending on the VNC functionality enabled by VirtualBox.
+> [!NOTE]
+> The options above are intended as a starting configuration for a server-only build. Additional features and > dependencies may be required depending on the VNC functionality enabled by VirtualBox.
 
 ## 4. Compile libvncserver
 
