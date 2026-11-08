@@ -142,7 +142,7 @@ yasm --version
 
 Also verify that the Qt installation, Windows SDK, WDK, WiX Toolset, Open Watcom, Flex/Bison, vcpkg and libvncserver are correctly configured.
 
-Once all dependencies have been installed, proceed to the [Building from Source](BUILD.md) guide.
+Once all dependencies have been installed, proceed to the [Building from Source](Building_VirtualBox) guide.
 
 ---
 

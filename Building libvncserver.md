@@ -179,4 +179,4 @@ Make sure that:
 After successfully compiling and installing libvncserver, proceed to:
 
 - [Build Configuration Examples](Build_Configuration_Examples)
-- [Building from Source](BUILD.md)
+- [Building from Source](Building_VirtualBox)
