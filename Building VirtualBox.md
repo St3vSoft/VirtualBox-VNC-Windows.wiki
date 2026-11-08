@@ -29,7 +29,7 @@ There are three ways to obtain the source code. Choose one.
 
 ### Option A: Clone the official repository with Git
 
-```powershell
+```bash
 git clone https://github.com/VirtualBox/virtualbox.git C:\Dev\virtualbox
 ```
 
@@ -39,7 +39,7 @@ With this option you must build libvncserver yourself and apply the source modif
 
 The repository this wiki belongs to already contains the source tree with the **libvncserver library precompiled** and all the VNC source modifications applied. It is ready to be compiled without any changes.
 
-```powershell
+```bash
 git clone https://github.com/St3vSoft/VirtualBox-VNC-Windows.git C:\Dev\virtualbox
 ```
 
