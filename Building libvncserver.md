@@ -31,7 +31,7 @@ Navigate to the source directory:
 cd libvncserver
 ```
 
-> [!TIP] Important:
+> [!NOTE]
 >Use the libvncserver version tested and supported by this project. If a specific release or commit is required, check it out before compiling.
 >
 >For example:
