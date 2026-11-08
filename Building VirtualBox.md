@@ -23,30 +23,7 @@ In particular, verify that:
 > [!TIP]
 > Start PowerShell from the **Visual Studio 2022 x64 Native Tools environment**, so that the appropriate MSVC compiler and linker tools are available.
 
-## 2. Configure PowerShell environment variables
-
-Set the kBuild directory and add its executable directory to the `PATH` environment variable.
-
-Example:
-
-```powershell
-$env:KBUILD_PATH = "C:\Dev\virtualbox\kBuild\kBuild"
-
-$env:PATH = "C:\Dev\virtualbox\kBuild\kBuild\bin\win.amd64;" + $env:PATH
-```
-
-Adjust these paths to match your local source tree and kBuild installation.
-
-You can verify that KMK is accessible with:
-
-```powershell
-Get-Command kmk.exe
-```
-
-> [!NOTE]
-> Variables set with `$env:` apply only to the current PowerShell session. If you open a new PowerShell window, you must configure them again.
-
-## 3. Get the VirtualBox source code
+## 2. Get the VirtualBox source code
 
 There are three ways to obtain the source code. Choose one.
 
@@ -79,6 +56,29 @@ As with Option A, you must build libvncserver yourself and apply the source modi
 > [!TIP]
 > Keep the path of the source tree short and free of spaces, to avoid problems with the build tools.
 
+## 3. Configure PowerShell environment variables
+
+Set the kBuild directory and add its executable directory to the `PATH` environment variable.
+
+Example:
+
+```powershell
+$env:KBUILD_PATH = "C:\Dev\virtualbox\kBuild\kBuild"
+
+$env:PATH = "C:\Dev\virtualbox\kBuild\kBuild\bin\win.amd64;" + $env:PATH
+```
+
+Adjust these paths to match your local source tree and kBuild installation.
+
+You can verify that KMK is accessible with:
+
+```powershell
+Get-Command kmk.exe
+```
+
+> [!NOTE]
+> Variables set with `$env:` apply only to the current PowerShell session. If you open a new PowerShell window, you must configure them again.
+
 ## 4. Navigate to the VirtualBox source directory
 
 Change the current directory to the root of your VirtualBox source tree.
@@ -93,7 +93,7 @@ Make sure you are running the command from the correct source directory.
 
 Before compiling VirtualBox, two modifications must be applied to the VNC extension source files.
 
-### 5.1. Modify VBoxVNC.cpp
+### 5.1. Modify `VBoxVNC.cpp`
 
 Open the following file:
 
@@ -116,7 +116,7 @@ These headers provide the Windows API and Winsock declarations required by the V
 
 Save the modified file before proceeding.
 
-### 5.2. Modify Makefile.kmk
+### 5.2. Modify `Makefile.kmk`
 
 Open the following file:
 
