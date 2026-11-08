@@ -46,7 +46,40 @@ Get-Command kmk.exe
 > [!NOTE]
 > Variables set with `$env:` apply only to the current PowerShell session. If you open a new PowerShell window, you must configure them again.
 
-## 3. Navigate to the VirtualBox source directory
+## 3. Get the VirtualBox source code
+
+There are three ways to obtain the source code. Choose one.
+
+### Option A: Clone the official repository with Git
+
+```powershell
+git clone https://github.com/VirtualBox/virtualbox.git C:\Dev\virtualbox
+```
+
+With this option you must build libvncserver yourself and apply the source modifications described in section 5.
+
+### Option B: Use the repository of this wiki (recommended)
+
+The repository this wiki belongs to already contains the source tree with the **libvncserver library precompiled** and all the VNC source modifications applied. It is ready to be compiled without any changes.
+
+```powershell
+git clone https://github.com/St3vSoft/VirtualBox-VNC-Windows.git C:\Dev\virtualbox
+```
+
+> [!NOTE]
+> If you use this option, you can skip section 5 and the [Building libvncserver](Building-libvncserver) guide, and go directly to section 6.
+
+### Option C: Download the source from the official VirtualBox website
+
+1. Download the source code archive from the official VirtualBox [Downloads](https://www.virtualbox.org/wiki/Downloads) page.
+2. Extract it to your working directory, for example `C:\Dev\virtualbox`, using a tool such as 7-Zip.
+
+As with Option A, you must build libvncserver yourself and apply the source modifications described in section 5.
+
+> [!TIP]
+> Keep the path of the source tree short and free of spaces, to avoid problems with the build tools.
+
+## 4. Navigate to the VirtualBox source directory
 
 Change the current directory to the root of your VirtualBox source tree.
 
@@ -56,11 +89,11 @@ cd C:\Dev\virtualbox
 
 Make sure you are running the command from the correct source directory.
 
-## 4. Apply the required source modifications
+## 5. Apply the required source modifications
 
 Before compiling VirtualBox, two modifications must be applied to the VNC extension source files.
 
-### 4.1. Modify VBoxVNC.cpp
+### 5.1. Modify VBoxVNC.cpp
 
 Open the following file:
 
@@ -83,7 +116,7 @@ These headers provide the Windows API and Winsock declarations required by the V
 
 Save the modified file before proceeding.
 
-### 4.2. Modify Makefile.kmk
+### 5.2. Modify Makefile.kmk
 
 Open the following file:
 
@@ -112,7 +145,7 @@ The `ws2_32.lib` entry links the Windows Winsock library, which is required for 
 
 Save the modified `Makefile.kmk` before proceeding with the VirtualBox compilation.
 
-### 4.3. Verify the modifications
+### 5.3. Verify the modifications
 
 Before proceeding, verify that:
 
@@ -124,7 +157,7 @@ Before proceeding, verify that:
 
 Once both files have been modified and saved, proceed with the VirtualBox compilation.
 
-## 5. Install the Mako Python package
+## 6. Install the Mako Python package
 
 The VirtualBox build system requires **Mako**, a Python-based template engine used during the source generation and compilation process.
 
@@ -143,7 +176,7 @@ python -m pip show Mako
 > [!IMPORTANT]
 > Mako must be installed in the same Python environment used by the VirtualBox build system, otherwise the build will not find it.
 
-## 6. Start the compilation
+## 7. Start the compilation
 
 Once the environment is configured, the source modifications have been applied, and Mako is installed, you can start compiling VirtualBox.
 
@@ -175,7 +208,7 @@ kmk.exe -k -j 12
 > [!NOTE]
 > The `-j` value is the number of parallel build jobs, not the number of physical CPU cores. More jobs can speed up compilation, but also increase CPU and memory usage.
 
-## 7. Check the build result
+## 8. Check the build result
 
 Wait for KMK to finish compiling the requested targets.
 
