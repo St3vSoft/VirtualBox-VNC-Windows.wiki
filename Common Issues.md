@@ -49,6 +49,8 @@ When building VirtualBox with Microsoft Visual C++ 14.44 and recent Windows SDK/
 
 As a result, virtual machines may fail to start because the required kernel components cannot be loaded.
 
+> **Note:** This failure is **not** caused by a corrupted `VMMR0.r0` file. The binary is a valid image produced by the newer toolchain. It is rejected only because the VirtualBox loader's validation logic does not recognize its extended `IMAGE_LOAD_CONFIG_DIRECTORY` structure. Rebuilding, re-copying or reinstalling `VMMR0.r0` will therefore not resolve the problem.
+
 **Cause:**
 
 The issue is related to the handling of the PE (Portable Executable) `IMAGE_LOAD_CONFIG_DIRECTORY` structure.
@@ -119,6 +121,7 @@ A more robust solution would be to update the recognized `IMAGE_LOAD_CONFIG_DIRE
 | Windows WDK | Recent versions |
 | Affected component | VirtualBox VMM / NEM |
 
+
 ## 3. Driver Signing Issues
 
 ### Windows refuses to load test-signed drivers
@@ -137,25 +140,7 @@ Verify the certificate configuration and Windows test-signing settings.
 
 Refer to [Driver Signing Certificate](Driver_Signing_Certificate).
 
-## 4. Virtual Machine Startup Issues
-
-### VMMR0.r0 cannot be loaded
-
-**Problem:** A virtual machine fails to start because VirtualBox cannot load `VMMR0.r0`.
-
-**Possible causes:**
-- Driver signing problems.
-- Missing or incompatible kernel drivers.
-- Build configuration issues.
-- Compiler compatibility problems.
-
-**Solution:**
-
-Check the VirtualBox logs and Windows driver loading status.
-
-If using MSVC 14.44, also refer to the compatibility workaround documented above.
-
-## 5. VNC Issues
+## 4. VNC Issues
 
 ### VNC server is unavailable
 
@@ -187,7 +172,7 @@ Refer to [VNC Configuration](VNC-CONFIGURATION.md).
 
 Check the VM state and verify the configured VNC port and listening interface.
 
-## 6. libvncserver Build Issues
+## 5. libvncserver Build Issues
 
 ### CMake cannot configure libvncserver
 
@@ -205,7 +190,7 @@ Verify the CMake configuration and make sure the required dependencies are avail
 
 Refer to [Building libvncserver on Windows](Building_libvncserver).
 
-## 7. Reporting Additional Issues
+## 6. Reporting Additional Issues
 
 If you encounter an issue that is not documented on this page, consider opening a GitHub issue.
 
