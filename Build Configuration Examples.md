@@ -277,5 +277,5 @@ Refer to the example configuration and the official VirtualBox build documentati
 After configuring `LocalConfig.kmk`, proceed to:
 
 - [Building from Source](BUILD.md)
-- [Driver Signing Certificate](Driver-Signing-Certificate.md)
+- [Driver Signing Certificate](Driver-Signing-Certificate)
 - [VNC Configuration](VNC-CONFIGURATION.md)
