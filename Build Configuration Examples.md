@@ -19,7 +19,7 @@ The configuration examples in this guide use the following environment:
 
 **Important:** The paths shown in this document are examples. Replace them with the actual installation paths on your computer.
 
-## 2. Creating LocalConfig.kmk
+## 2. Creating `LocalConfig.kmk`
 
 Create a `LocalConfig.kmk` file using the provided example configuration:
 
@@ -52,7 +52,7 @@ VBOX_BLD_PYTHON = C:/PATH/TO/PYTHON/python.exe
 
 # Driver signing
 VBOX_SIGNING_MODE = test
-VBOX_CERTIFICATE_SUBJECT_NAME = VirtualBoxTest
+VBOX_CERTIFICATE_SUBJECT_NAME = MyVirtualBoxCert
 
 # Disable warnings as errors
 VBOX_WITH_WARNINGS_AS_ERRORS :=
@@ -122,7 +122,8 @@ PATH_TOOL_VCC143 = C:/PATH/TO/MSVC/14.xx.xxxxx
 | `VBOX_WITH_EXTPACK_VNC` | Enables the VNC Extension Pack build configuration. |
 | `VBOX_WITH_WARNINGS_AS_ERRORS` | Controls whether compiler warnings are treated as errors. An empty assignment disables this option in this configuration. |
 
-**Note:** Disabling hardening changes VirtualBox's security characteristics. This configuration is intended for this custom experimental build and should not be treated as a general recommendation.
+> [!NOTE]
+> Disabling hardening changes VirtualBox's security characteristics. This configuration is intended for this custom experimental build and should not be treated as a general recommendation.
 
 ### Python
 
@@ -147,7 +148,7 @@ Example:
 
 ```makefile
 VBOX_SIGNING_MODE = test
-VBOX_CERTIFICATE_SUBJECT_NAME = VirtualBoxTest
+VBOX_CERTIFICATE_SUBJECT_NAME = MyVirtualBoxCert
 ```
 
 > [!WARNING]
