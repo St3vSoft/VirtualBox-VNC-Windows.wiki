@@ -143,7 +143,7 @@ VBOX_SIGNING_MODE = test
 VBOX_CERTIFICATE_SUBJECT_NAME = VirtualBoxTest
 ```
 
-> [!IMPORTANT] Important:
+> [!WARNING]
 > Official release signing requires an appropriate Microsoft-trusted code-signing certificate and compliance with Microsoft's  driver signing requirements. Obtaining the necessary certificate and signing infrastructure may involve additional costs.
 >
 > Since this project is a custom Open Source Edition (OSE) build, test signing is recommended instead of release signing.
