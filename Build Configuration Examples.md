@@ -1,5 +1,3 @@
-# Build Configuration Examples
-
 This page provides example configurations for building the VNC-enabled VirtualBox version on Windows.
 
 The build system uses a `LocalConfig.kmk` file to locate the required compilers, SDKs, libraries and development tools.
