@@ -278,4 +278,4 @@ After configuring `LocalConfig.kmk`, proceed to:
 
 - [Building from Source](BUILD.md)
 - [Driver Signing Certificate](Driver-Signing-Certificate)
-- [VNC Configuration](VNC-CONFIGURATION.md)
+- [VNC Configuration](Building-libvncserver)
