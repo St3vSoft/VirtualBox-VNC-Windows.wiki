@@ -146,7 +146,8 @@ After installing libvncserver, configure the VirtualBox build environment to loc
 
 The required include and library directories must be made available to the VirtualBox build system.
 
-**Important:** The exact configuration variables depend on the project's KMK modifications and integration scripts. Use the variables defined by this repository rather than assuming that standard VirtualBox configurations automatically detect libvncserver.
+> [!IMPORTANT]
+> The exact configuration variables depend on the project's KMK modifications and integration scripts. Use the variables defined by this repository rather than assuming that standard VirtualBox configurations automatically detect libvncserver.
 
 Make sure that:
 
