@@ -86,9 +86,7 @@ Save the modified file before proceeding.
 
 Open the following file:
 
-text
-
-```text
+```bash
 virtualbox\src\VBox\ExtPacks\VNC\Makefile.kmk
 ```
 
