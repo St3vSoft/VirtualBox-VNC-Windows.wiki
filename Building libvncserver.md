@@ -178,6 +178,5 @@ Make sure that:
 
 After successfully compiling and installing libvncserver, proceed to:
 
-- [Build Configuration Examples](BUILD-CONFIGURATION.md)
+- [Build Configuration Examples](Build_Configuration_Examples)
 - [Building from Source](BUILD.md)
-- [VNC Configuration](VNC-CONFIGURATION.md)
