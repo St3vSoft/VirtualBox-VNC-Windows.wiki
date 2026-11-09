@@ -225,4 +225,27 @@ If compilation fails, review the error messages in the PowerShell output and che
 > Do not distribute your private code-signing certificate or private key.
 
 > [!WARNING]
-> This is an unofficial custom build of VirtualBox and is not supported or endorsed by Oracle.
+> This is an unofficial custom build of VirtualBox and is not supported or endorsed by Oracle
+
+> [!WARNING]
+> **Do not install the official Oracle VirtualBox Extension Pack on this build.**
+>
+> This build compiles the EHCI (USB 2.0) and xHCI (USB 3.0) controllers directly into `VBoxDD`. The official Extension Pack registers the same USB devices, which causes a PDM name clash when a VM starts:
+>
+> ```text
+> Driver name clash. Another driver with the same name as the one being registered exists. (VERR_PDM_USB_NAME_CLASH)
+> E_FAIL (0x80004005)
+> ```
+>
+> As a result, **virtual machines will fail to start** with a "Power VM up" error.
+>
+> - USB 2.0 and USB 3.0 are already included in this build, so the Oracle pack is not needed for them.
+> - The Oracle pack is a closed-source binary (PUEL license) intended for official builds only, and is not supported on custom OSE builds.
+> - If you already installed it, remove it with:
+>
+>   ```powershell
+>   VBoxManage extpack uninstall "Oracle VM VirtualBox Extension Pack"
+>   VBoxManage extpack cleanup
+>   ```
+>
+> **Not available in this build:** VRDP, disk image encryption, webcam passthrough and Intel PXE boot ROM, which are provided only by the official Extension Pack. Use the included VNC Extension Pack for remote display (`VBoxManage modifyvm <vm> --vrde on --vrde-ext-pack VNC`).
