@@ -67,23 +67,17 @@ The Java Development Kit (JDK) is required to build VirtualBox components and to
 
 For example:
 
-cmd
-
 ```cmd
 JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-<version>
 ```
 
 Add the following to `PATH`:
 
-cmd
-
 ```cmd
 %JAVA_HOME%\bin
 ```
 
 Verify the installation:
-
-cmd
 
 ```cmd
 java -version
@@ -171,4 +165,4 @@ Once all dependencies have been installed, proceed to the [Building from Source]
 
 ---
 
-**Note:** Some dependencies may require additional configuration in `LocalConfig.kmk`. Refer to the project's build configuration examples before compiling.
+**Note:** Some dependencies may require additional configuration in `LocalConfig.kmk`. Refer to the project's build configuration examples before compiling. c
