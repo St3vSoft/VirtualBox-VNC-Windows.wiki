@@ -15,7 +15,7 @@ Before compiling libvncserver, make sure the following tools are installed:
 - Git.
 - Required third-party dependencies, depending on the selected build configuration.
 
-Refer to [Build Environment Setup](REQUIREMENTS-INSTALLATION.md) for installation instructions.
+Refer to [Build Environment Setup](Build-Environment-Setup) for installation instructions.
 
 ## 2. Download the Source Code
 
